@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme Outdoors</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ========== CSS (all styling is here) ========== -->
+  <style>
+    /* ========== BASIC RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lexend', sans-serif;
+      color: #222;
+    }
+
+    a {
+      text-decoration: none;       /* remove underline from links */
+      color: white;
+    }
+
+    /* Small grey heading used in 2 places ("WAYS TO SUPPORT", "SHOP PRODUCTS") */
+    .small-title {
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 34px;
+      font-weight: 500;
+    }
+
+
+    /* ========== 1. ANNOUNCEMENT BAR ========== */
+    .announcement {
+      background-color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    .announcement a {
+      color: #222;
+    }
+
+    .announcement-tag {
+      background-color: #ec5f5f;
+      color: white;
+      padding: 5px 16px;
+      border-radius: 20px;         /* pill shape */
+      margin-right: 10px;
+    }
+
+
+    /* ========== 2. NAVBAR ========== */
+    .navbar {
+      background-color: #ec5f5f;   /* coral red */
+      display: flex;               /* logo and menu in one row */
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 15%;
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      list-style: none;            /* remove bullet points */
+    }
+
+    .menu a {
+      font-size: 15px;
+    }
+
+    .cart {
+      background-color: #222;
+      padding: 6px 12px;
+      border-radius: 4px;
+      position: relative;          /* so the count can sit on its corner */
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background-color: white;
+      color: #222;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 50%;          /* circle */
+    }
+
+
+    /* ========== 3. HERO ========== */
+    .hero {
+      /* dark layer on top of the photo so white text is easy to read */
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url("https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=1600");
+      background-size: cover;      /* photo fills the whole box */
+      background-position: center;
+      height: 600px;
+      display: flex;
+      align-items: center;         /* text in the middle (top to bottom) */
+      padding: 0 15%;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 420px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .outline-btn {
+      display: inline-block;
+      border: 1px solid white;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    .outline-btn:hover {
+      background-color: white;
+      color: #222;
+    }
+
+
+    /* ========== 4. WAYS TO SUPPORT ========== */
+    .support {
+      padding: 80px 15%;
+    }
+
+    .support-top {
+      display: flex;               /* heading left, text right */
+      justify-content: space-between;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .support-intro {
+      max-width: 470px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: flex;               /* 3 cards side by side */
+      gap: 50px;
+    }
+
+    .card {
+      flex: 1;                     /* every card gets equal width */
+    }
+
+    .card-box {
+      background-color: #222;
+      color: white;
+      height: 300px;
+      position: relative;          /* so the number and shape can be placed inside */
+      display: flex;
+      align-items: center;         /* title in the middle */
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;            /* cut off the parts of shapes that stick out */
+      margin-bottom: 25px;
+    }
+
+    .card-number {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .card-box h3 {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Shape 1: a quarter of a circle in the bottom-right corner */
+    .shape-circle {
+      position: absolute;
+      bottom: -60px;
+      right: -60px;
+      width: 130px;
+      height: 130px;
+      border: 4px solid white;
+      border-radius: 50%;
+    }
+
+    /* Shape 2: a triangle (it's just a big triangle character) */
+    .shape-triangle {
+      position: absolute;
+      bottom: -18px;
+      right: 15px;
+      font-size: 110px;
+      line-height: 1;
+    }
+
+    /* Shape 3: a square in the bottom-right corner */
+    .shape-square {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 75px;
+      height: 75px;
+      border: 4px solid white;
+    }
+
+
+    /* ========== 5. COVID BANNER ========== */
+    .covid {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600");
+      background-size: cover;
+      background-position: center;
+      height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;   /* push the text to the right side */
+      padding: 0 15%;
+      color: white;
+      text-align: right;
+    }
+
+    .covid-content {
+      max-width: 480px;
+    }
+
+    .covid h2 {
+      font-size: 40px;
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .covid p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .white-btn {
+      display: inline-block;
+      background-color: white;
+      color: #222;
+      padding: 8px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+
+    /* ========== 6. SHOP PRODUCTS ========== */
+    .shop {
+      padding: 60px 15%;
+    }
+
+
+    /* ========== MOBILE (small screens) ========== */
+    @media (max-width: 900px) {
+      .navbar,
+      .support-top,
+      .cards {
+        flex-direction: column;    /* stack things on top of each other */
+      }
+
+      .navbar {
+        gap: 15px;
+      }
+
+      .menu {
+        gap: 20px;
+      }
+
+      .navbar,
+      .hero,
+      .support,
+      .covid,
+      .shop {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. ANNOUNCEMENT BAR ========== -->
+  <div class="announcement">
+    <span class="announcement-tag">Announcement</span>
+    <a href="#">How we're responding to COVID-19</a>
+  </div>
+
+
+  <!-- ========== 2. NAVBAR ========== -->
+  <header class="navbar">
+    <a href="#" class="logo">||||&nbsp; A C M E</a>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#" class="cart">&#128722;<span class="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- ========== 3. HERO ========== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Serving you<br>since 1989.</h1>
+      <p>
+        Acme Outdoors is an outdoor and adventure shop located in the
+        Boathouse District in Oklahoma City.
+      </p>
+      <a href="#" class="outline-btn">Shop Merch</a>
+    </div>
+  </section>
+
+
+  <!-- ========== 4. WAYS TO SUPPORT ========== -->
+  <section class="support">
+
+    <!-- Top row: heading on left, text on right -->
+    <div class="support-top">
+      <div>
+        <p class="small-title">WAYS TO SUPPORT</p>
+        <h2>Support Acme Outdoors.</h2>
+      </div>
+      <p class="support-intro">
+        COVID-19 has forced us to close our retail space, but we need support
+        from patrons like yourself now more than ever. Below, we've listed the
+        best ways to help us through this season.
+      </p>
+    </div>
+
+    <!-- Three cards -->
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-box">
+          <span class="card-number">01</span>
+          <h3>SHOP<br>PRODUCTS</h3>
+          <div class="shape-circle"></div>
+        </div>
+        <p>
+          Our full product line is still available online here on our site!
+          Getting outside and hiking is still something you can do. Get your gear now!
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-box">
+          <span class="card-number">02</span>
+          <h3>DONATE</h3>
+          <div class="shape-triangle">&#9651;</div>
+        </div>
+        <p>
+          Since we've changed the way we operate to online only, and to ensure
+          your safety, not all our staff is working. Donate to keep them afloat.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-box">
+          <span class="card-number">03</span>
+          <h3>BUY<br>GIFT CARDS</h3>
+          <div class="shape-square"></div>
+        </div>
+        <p>
+          Have all the outdoor gear you need for now? Buy a gift card and use it
+          later or share it with friends and family.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========== 5. COVID BANNER ========== -->
+  <section class="covid">
+    <div class="covid-content">
+      <h2>How we're keeping you<br>safe during COVID-19</h2>
+      <p>
+        As an outdoor shop, we've taken precautionary measures to ensure the
+        safety of all our customers and team members.
+      </p>
+      <a href="#" class="white-btn">Read Our Statement</a>
+    </div>
+  </section>
+
+
+  <!-- ========== 6. SHOP PRODUCTS ========== -->
+  <section class="shop">
+    <p class="small-title">SHOP PRODUCTS</p>
+    <h2>Open 24/7/365.</h2>
+  </section>
+
+</body>
+</html>
